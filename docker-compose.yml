@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY in .env}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5}
+      ANTHROPIC_EFFORT: ${ANTHROPIC_EFFORT:-medium}
+      TRANSCRIPT_LANGS: ${TRANSCRIPT_LANGS:-ja,en}
+      DATABASE_PATH: /data/yt-blog.db
+    volumes:
+      # Articles and channels live here — keep it to keep your library.
+      - ./data:/data
+    restart: unless-stopped

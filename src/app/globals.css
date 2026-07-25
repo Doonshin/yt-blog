@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #16130f;
+  --color-paper: #faf8f4;
+  --color-accent: #b4451f;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #14120f;
+    color: #eee8df;
+  }
+}
+
+/* Article typography — the model writes plain Markdown, so style the tags. */
+.prose-article {
+  line-height: 1.85;
+}
+.prose-article h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 1.5rem;
+}
+.prose-article h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 2.5rem 0 0.9rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+.prose-article h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 1.75rem 0 0.6rem;
+}
+.prose-article p {
+  margin: 0 0 1.15rem;
+}
+.prose-article ul,
+.prose-article ol {
+  margin: 0 0 1.15rem;
+  padding-left: 1.4rem;
+}
+.prose-article li {
+  margin-bottom: 0.45rem;
+}
+.prose-article ul {
+  list-style: disc;
+}
+.prose-article ol {
+  list-style: decimal;
+}
+.prose-article strong {
+  font-weight: 700;
+}
+.prose-article blockquote {
+  margin: 0 0 1.15rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--color-accent);
+  opacity: 0.85;
+}
+.prose-article code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+.prose-article pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  margin: 0 0 1.15rem;
+}
+.prose-article pre code {
+  background: none;
+  padding: 0;
+}
+/* Timestamp links read as inline chips, not prose links. */
+.prose-article a[href*="&t="] {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85em;
+  padding: 0.1em 0.4em;
+  margin: 0 0.15em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  color: var(--color-accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.prose-article a[href*="&t="]:hover {
+  background: color-mix(in srgb, var(--color-accent) 26%, transparent);
+}
+.prose-article a:not([href*="&t="]) {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
